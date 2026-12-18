@@ -19,17 +19,18 @@ abstract class KtFragment<VDB : ViewDataBinding, VM : KtViewModel> : KtAppUiFrag
 
     protected abstract fun layoutID(): Int
 
+    protected fun isContentBindingInitialized(): Boolean = this::contentBinding.isInitialized
+
     override fun createView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        if (null == contentBinding) {
+        if (!this::contentBinding.isInitialized) {
             contentBinding = DataBindingUtil.inflate(inflater, layoutID(), container, false)
             contentBinding.root.fitsSystemWindows = rootFitsSystemWindows()
         } else {
-            val parent = contentBinding.root.parent as ViewGroup
-            parent?.removeView(contentBinding.root)
+            (contentBinding.root.parent as? ViewGroup)?.removeView(contentBinding.root)
         }
         return contentBinding.root
     }

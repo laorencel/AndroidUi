@@ -114,8 +114,7 @@ abstract class KtCommonFragment<VDB : ViewDataBinding, VM : KtViewModel> : KtFra
                 baseBinding.bottomLayout.visibility = View.GONE
             }
         } else {
-            val parent = baseBinding.root.parent as ViewGroup
-            parent?.removeView(baseBinding.root)
+            (baseBinding.root.parent as? ViewGroup)?.removeView(baseBinding.root)
         }
 
         return baseBinding.root
@@ -123,14 +122,14 @@ abstract class KtCommonFragment<VDB : ViewDataBinding, VM : KtViewModel> : KtFra
 
     override fun switchState(state: State?, item: StateItem?) {
         super.switchState(state, item)
-        if (null != baseBinding) {
+        if (this::baseBinding.isInitialized) {
             if (state == State.CONTENT) {
-                if (null != contentBinding) {
+                if (isContentBindingInitialized()) {
                     contentBinding.root.visibility = View.VISIBLE
                 }
                 baseBinding.stateLayout.visibility = View.GONE
             } else {
-                if (null != contentBinding) {
+                if (isContentBindingInitialized()) {
                     contentBinding.root.visibility = View.GONE
                 }
                 baseBinding.stateLayout.visibility = View.VISIBLE

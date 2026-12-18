@@ -45,6 +45,8 @@ abstract class KtActivity<VDB : ViewDataBinding, VM : KtViewModel> : KtAppUiActi
 
     protected abstract fun layoutID(): Int
 
+    protected fun isContentBindingInitialized(): Boolean = this::contentBinding.isInitialized
+
     protected open fun createViewModel(): VM? {
         val viewModelClass = ClassUtil.getViewModel<VM>(this, KtViewModel::class.java)
         if (null != viewModelClass) {

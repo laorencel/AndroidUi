@@ -46,7 +46,7 @@ abstract class KtRefreshFragment<VDB : ViewDataBinding, VM : KtViewModel> : KtFr
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        if (null == baseBinding) {
+        if (!this::baseBinding.isInitialized) {
             baseBinding =
                 DataBindingUtil.inflate(inflater, R.layout.fragment_base_kt_refresh, container, false)
             baseBinding.rlRoot.fitsSystemWindows = rootFitsSystemWindows()
@@ -102,11 +102,10 @@ abstract class KtRefreshFragment<VDB : ViewDataBinding, VM : KtViewModel> : KtFr
                 baseBinding.bottomLayout.visibility = View.GONE
             }
         } else {
-            val parent = baseBinding.root.parent as ViewGroup
-            parent?.removeView(baseBinding.root)
+            (baseBinding.root.parent as? ViewGroup)?.removeView(baseBinding.root)
         }
 
-        if (null != baseBinding) {
+        if (this::baseBinding.isInitialized) {
             baseBinding.refreshLayout.setEnableRefresh(refreshEnable())
             baseBinding.refreshLayout.setEnableLoadMore(loadMoreEnable())
             baseBinding.refreshLayout.setOnRefreshLoadMoreListener(object :
@@ -160,14 +159,14 @@ abstract class KtRefreshFragment<VDB : ViewDataBinding, VM : KtViewModel> : KtFr
      */
     override fun switchState(state: State?, item: StateItem?) {
         super.switchState(state, item)
-        if (null != baseBinding) {
+        if (this::baseBinding.isInitialized) {
             if (state == State.CONTENT) {
-                if (null != contentBinding) {
+                if (isContentBindingInitialized()) {
                     contentBinding.root.visibility = View.VISIBLE
                 }
                 baseBinding.stateLayout.visibility = View.GONE
             } else {
-                if (null != contentBinding) {
+                if (isContentBindingInitialized()) {
                     contentBinding.root.visibility = View.GONE
                 }
                 baseBinding.stateLayout.visibility = View.VISIBLE

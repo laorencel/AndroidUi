@@ -7,7 +7,6 @@ import android.os.Build;
 import android.util.Log;
 import android.view.View;
 import android.view.Window;
-import android.view.WindowInsets;
 
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.view.OnApplyWindowInsetsListener;
@@ -22,7 +21,7 @@ public class UiWindowManager {
     private OnApplyWindowInsetsListener onApplyWindowInsetsListener = new OnApplyWindowInsetsListener() {
         @Override
         public WindowInsetsCompat onApplyWindowInsets(View v, WindowInsetsCompat insets) {
-//            Log.d("onApplyWindowInsets", "onApplyWindowInsets: " + v.getResources().getConfiguration().orientation + insets.getInsets(WindowInsets.Type.systemBars()));
+//            Log.d("onApplyWindowInsets", "onApplyWindowInsets: " + v.getResources().getConfiguration().orientation + insets.getInsets(WindowInsetsCompat.Type.systemBars()));
             if (v.getResources().getConfiguration().orientation
                     != Configuration.ORIENTATION_LANDSCAPE) {
                 return insets;
@@ -30,10 +29,10 @@ public class UiWindowManager {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
 
                 v.setPadding(
-                        insets.getInsets(WindowInsets.Type.systemBars()).left,
+                        insets.getInsets(WindowInsetsCompat.Type.systemBars()).left,
                         0,
-                        insets.getInsets(WindowInsets.Type.systemBars()).right,
-                        insets.getInsets(WindowInsets.Type.systemBars()).bottom);
+                        insets.getInsets(WindowInsetsCompat.Type.systemBars()).right,
+                        insets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom);
             } else {
                 v.setPadding(
                         insets.getStableInsetLeft(),

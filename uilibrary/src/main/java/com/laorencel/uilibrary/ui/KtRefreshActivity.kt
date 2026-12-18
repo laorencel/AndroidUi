@@ -167,14 +167,14 @@ abstract class KtRefreshActivity<VDB : ViewDataBinding, VM : KtViewModel> : KtAc
      */
     override fun switchState(state: State?, item: StateItem?) {
         super.switchState(state, item)
-        if (null != baseBinding) {
+        if (this::baseBinding.isInitialized) {
             if (state == State.CONTENT) {
-                if (null != contentBinding) {
+                if (isContentBindingInitialized()) {
                     contentBinding.root.visibility = View.VISIBLE
                 }
                 baseBinding.stateLayout.visibility = View.GONE
             } else {
-                if (null != contentBinding) {
+                if (isContentBindingInitialized()) {
                     contentBinding.root.visibility = View.GONE
                 }
                 baseBinding.stateLayout.visibility = View.VISIBLE

@@ -31,9 +31,6 @@ abstract class KtCommonActivity<VDB : ViewDataBinding, VM : KtViewModel> : KtAct
     }
 
     override fun createView(savedInstanceState: Bundle?) {
-        super.createView(savedInstanceState)
-
-
         //        viewDataBinding = DataBindingUtil.setContentView(this, R.layout.activity_main);//写法一
 //        viewDataBinding = DataBindingUtil.inflate(getLayoutInflater(),R.layout.activity_main,null,false);//写法二（主要用于Fragment和Adapter)
 //        viewDataBinding = ActivityMainBinding.inflate(getLayoutInflater());//写法三
@@ -85,7 +82,7 @@ abstract class KtCommonActivity<VDB : ViewDataBinding, VM : KtViewModel> : KtAct
                 baseBinding.llBottom.visibility = View.VISIBLE
 
 
-                if (null != contentBinding) {
+                if (isContentBindingInitialized()) {
                     val navigationBarHeight = StatusBarUtil.getNavigationBarHeight(this)
 //                    logE("llBottom.getHeight $navigationBarHeight hasNavigationBar")
                     footerBinding!!.root.setPadding(
@@ -128,14 +125,14 @@ abstract class KtCommonActivity<VDB : ViewDataBinding, VM : KtViewModel> : KtAct
      */
     override fun switchState(state: State?, item: StateItem?) {
         super.switchState(state, item)
-        if (null != baseBinding) {
+        if (this::baseBinding.isInitialized) {
             if (state == State.CONTENT) {
-                if (null != contentBinding) {
+                if (isContentBindingInitialized()) {
                     contentBinding.root.visibility = View.VISIBLE
                 }
                 baseBinding.stateLayout.visibility = View.GONE
             } else {
-                if (null != contentBinding) {
+                if (isContentBindingInitialized()) {
                     contentBinding.root.visibility = View.GONE
                 }
                 baseBinding.stateLayout.visibility = View.VISIBLE
